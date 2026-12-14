@@ -864,13 +864,8 @@ work_rsync_backend_run(TaskList *tasks, int32 nfiles_total, MessageBatch **batch
 }
 
 static bool
-work_transfer_full_path(
-    char *full_path,
-    int64 full_path_size,
-    int32 side,
-    char *path,
-    int32 path_len
-) {
+work_transfer_full_path(char *full_path, int64 full_path_size, int32 side,
+                        char *path, int32 path_len) {
     int32 base_len = cecup.base_len[side];
     int32 full_path_len;
 
@@ -927,12 +922,8 @@ work_manual_make_parent_dirs(char *path) {
 }
 
 static bool
-work_manual_remove_destination(
-    ManualTransferState *state,
-    char *path,
-    int32 path_len,
-    char *dst_path
-) {
+work_manual_remove_destination(ManualTransferState *state,
+                               char *path, int32 path_len, char *dst_path) {
     struct stat dst_stat;
 
     if (lstat(dst_path, &dst_stat) < 0) {
@@ -949,13 +940,9 @@ work_manual_remove_destination(
 }
 
 static bool
-work_manual_remove_type_conflict(
-    ManualTransferState *state,
-    char *path,
-    int32 path_len,
-    char *dst_path,
-    struct stat *src_stat
-) {
+work_manual_remove_type_conflict(ManualTransferState *state,
+                                 char *path, int32 path_len,
+                                 char *dst_path, struct stat *src_stat) {
     struct stat dst_stat;
 
     if (lstat(dst_path, &dst_stat) < 0) {
@@ -1110,14 +1097,9 @@ work_manual_copy_regular_contents(char *dst_path, char *src_path, mode_t mode) {
 }
 
 static bool
-work_manual_copy_regular(
-    ManualTransferState *state,
-    char *src_path,
-    char *dst_path,
-    char *path,
-    int32 path_len,
-    struct stat *src_stat
-) {
+work_manual_copy_regular(ManualTransferState *state, char *src_path,
+                         char *dst_path, char *path, int32 path_len,
+                         struct stat *src_stat) {
     FileID file_id;
     int32 hardlink_idx;
 
@@ -1174,13 +1156,8 @@ work_manual_copy_regular(
 }
 
 static bool
-work_manual_copy_symlink(
-    ManualTransferState *state,
-    char *src_path,
-    char *dst_path,
-    char *path,
-    int32 path_len
-) {
+work_manual_copy_symlink(ManualTransferState *state, char *src_path,
+                         char *dst_path, char *path, int32 path_len) {
     char target[MAX_PATH_LENGTH];
     int64 target_len;
 
@@ -1214,13 +1191,8 @@ work_manual_copy_symlink(
 }
 
 static bool
-work_manual_copy_dir(
-    ManualTransferState *state,
-    char *dst_path,
-    char *path,
-    int32 path_len,
-    struct stat *src_stat
-) {
+work_manual_copy_dir(ManualTransferState *state, char *dst_path,
+                     char *path, int32 path_len, struct stat *src_stat) {
     if (!work_manual_make_parent_dirs(dst_path)) {
         state->had_errors = true;
         return false;

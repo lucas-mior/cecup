@@ -278,17 +278,11 @@ traversal_free(Traversal *traversal) {
 }
 
 static int32
-traversal_push_with_state(
-    Traversal *traversal,
-    struct stat *stat,
-    char *path,
-    int32 path_len,
-    char *symlink_target,
-    int32 symlink_target_len,
-    char *matched_pattern,
-    int32 matched_pattern_len,
-    enum TraversalState state
-) {
+traversal_push_with_state(Traversal *traversal, struct stat *stat,
+                          char *path, int32 path_len,
+                          char *symlink_target, int32 symlink_target_len,
+                          char *matched_pattern, int32 matched_pattern_len,
+                          enum TraversalState state) {
     struct stat stat_copy = {0};
     int32 idx;
 
@@ -445,12 +439,8 @@ traversal_root_unknown_record(Traversal *traversal) {
 }
 
 static void
-traversal_unknown_record(
-    Traversal *traversal,
-    char *path,
-    int32 path_len,
-    enum TraversalState state
-) {
+traversal_unknown_record(Traversal *traversal, char *path, int32 path_len,
+                         enum TraversalState state) {
     int32 idx;
 
     ASSERT(state != TRAVERSAL_STATE_PRESENT);
