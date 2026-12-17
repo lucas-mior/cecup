@@ -26,16 +26,16 @@
 
 #define UI_INTERVAL_MS 100
 
-static bool update_row_ignore(Message *message);
-static void update_ignored_helper(int32 side, int32 row_id, IgnorePattern *match);
+static bool update_row_ignore(Message *);
+static void update_ignored_helper(int32 side, int32 row_id, IgnorePattern *);
 static void update_list_from_rows(enum UpdateRowsType);
-static void update_progress_bar(double fraction);
+static void update_progress_bar(double);
 static void update_progress_info(char *text, char *tooltip);
-static void update_stats_text(int32 count_selected, int64 total_size_bytes);
+static void update_stats_text(int32, int64);
 
-static bool update_rows(MessageBatch *batch);
-static bool update_row_remove(char *path, int32 path_len, int32 side);
-static bool update_row_transfer(char *path, int32 path_len);
+static bool update_rows(MessageBatch *);
+static bool update_row_remove(char *, int32 path_len, int32 side);
+static bool update_row_transfer(char *, int32);
 static bool update_row_rename(char *path, int32 path_len,
                               char *dst_path, int32 dst_path_len, int32 side);
 
