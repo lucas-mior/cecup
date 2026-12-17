@@ -63,7 +63,7 @@ struct _CecupListModel {
 static GType cecup_list_model_get_item_type(GListModel *);
 static guint cecup_list_model_get_n_items(GListModel *);
 static gpointer cecup_list_model_get_item(GListModel *, guint);
-static void cecup_list_model_list_model_init(GListModelInterface *iface);
+static void cecup_list_model_list_model_init(GListModelInterface *);
 
 G_DEFINE_TYPE_WITH_CODE(CecupListModel, cecup_list_model, G_TYPE_OBJECT,
                         G_IMPLEMENT_INTERFACE(G_TYPE_LIST_MODEL,
