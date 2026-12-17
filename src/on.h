@@ -7,15 +7,15 @@
 #include "cbase.h"
 #include "cecup.h"
 
-static void on_popover_closed(GtkWidget *popover, void *data);
-static void execute_menu_item_from_key_press(GtkWidget *tree, CecupMenuItem *menu_item);
+static void on_popover_closed(GtkWidget *, void *);
+static void execute_menu_item_from_key_press(GtkWidget *, CecupMenuItem *);
 
-static void on_menu_open_item(GtkWidget *m, void *data);
-static void on_menu_copy_path(GtkWidget *m, void *data);
-static void on_menu_apply(GtkWidget *m, void *data);
-static void on_menu_diff(GtkWidget *m, void *data);
-static void on_menu_rename(GtkWidget *m, void *data);
-static void on_menu_delete(GtkWidget *m, void *data);
+static void on_menu_open_item(GtkWidget *, void *);
+static void on_menu_copy_path(GtkWidget *, void *);
+static void on_menu_apply(GtkWidget *, void *);
+static void on_menu_diff(GtkWidget *, void *);
+static void on_menu_rename(GtkWidget *, void *);
+static void on_menu_delete(GtkWidget *, void *);
 
 static CecupMenuItem tree_menu_items[] = {
     {
