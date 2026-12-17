@@ -386,7 +386,7 @@ on_sort_changed(GtkSorter *sorter, GtkSorterChange change, void *data) {
     return;
 }
 
-static void on_cell_toggled(GtkCheckButton *renderer, void *user_data);
+static void on_cell_toggled(GtkCheckButton *, void *);
 
 #define CECUP_TOGGLED_HANDLER_ID "cecup-toggled-handler-id"
 
