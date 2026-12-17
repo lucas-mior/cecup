@@ -737,7 +737,7 @@ static void child_pid_set(pid_t);
 static pid_t child_pid_get(void);
 static void child_pid_signal(int32);
 
-static gboolean update_ui_handler(void *data);
+static gboolean update_ui_handler(void *);
 
 static void
 disable_dbus_warning(void) {
