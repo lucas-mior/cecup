@@ -711,20 +711,19 @@ static char *filename_problems[] = {
     RSYNC_SHOW_PRE_DIR,
 };
 
-static void work_finalize(ThreadData *thread_data, bool preview_clean);
-static int32 work_traverse_fs(Traversal *traversal);
-static void *work_traverse_fs_thread(void *user_data);
-static void traversal_clean(Traversal *traversal);
+static void work_finalize(ThreadData *, bool);
+static int32 work_traverse_fs(Traversal *);
+static void *work_traverse_fs_thread(void *);
+static void traversal_clean(Traversal *);
 static void work_cleanup(void);
-static noreturn void work_preview_cancel_and_reset(ThreadData *thread_data);
-static void *work_preview(void *user_data);
-static bool work_transfer_action_is_transfer(enum Action action);
-static char *work_transfer_backend_name(enum TransferBackend backend);
+static noreturn void work_preview_cancel_and_reset(ThreadData *);
+static void *work_preview(void *);
+static bool work_transfer_action_is_transfer(enum Action);
+static char *work_transfer_backend_name(enum TransferBackend);
 static enum TransferBackend work_transfer_backend_current(void);
-static void *work_transfer(void *user_data);
-static char *work_rsync_itemize_skip(char *buf_output, int32 line_len);
-static bool work_rsync_run(char *files_from_filename, int32 nfiles_total,
-                           bool checksum, MessageBatch **batch_ptr);
+static void *work_transfer(void *);
+static char *work_rsync_itemize_skip(char *, int32);
+static bool work_rsync_run(char *, int32 , bool , MessageBatch **);
 static void *work_rsync(void *user_data);
 
 static void stop_working(bool state);
