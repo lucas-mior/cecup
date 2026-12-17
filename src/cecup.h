@@ -388,7 +388,7 @@ G_DECLARE_FINAL_TYPE(CecupListModel, cecup_list_model,
                      CECUP, LIST_MODEL, GObject)
 
 static CecupListModel *cecup_list_model_new(void);
-static int32 cecup_item_proxy_get_index(CecupItemProxy *proxy);
+static int32 cecup_item_proxy_get_index(CecupItemProxy *);
 
 typedef struct IgnorePattern {
     char *str;
@@ -625,11 +625,11 @@ typedef struct CecupMenuItem {
 #pragma clang diagnostic ignored "-Wunused-function"
 #endif
 
-static gboolean update_ui_handler(void *user_data);
-static void task_list_free(TaskList *tasks);
+static gboolean update_ui_handler(void *);
+static void task_list_free(TaskList *);
 static void save_config(void);
-static void aux_protect_interface_from_user(bool state);
-static void log_internal(char *file, int line, char *func, enum MsgType type, char *format, ...);
+static void aux_protect_interface_from_user(bool);
+static void log_internal(char *file, int line, char *func, enum MsgType, char *format, ...);
 static int32 item_add(int32 src_idx, int32 dst_idx);
 
 #if CC_CLANG
