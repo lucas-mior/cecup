@@ -629,7 +629,7 @@ static gboolean update_ui_handler(void *);
 static void task_list_free(TaskList *);
 static void save_config(void);
 static void aux_protect_interface_from_user(bool);
-static void log_internal(char *file, int line, char *func, enum MsgType, char *format, ...);
+static void log_internal(char *file, int, char *func, enum MsgType, char *format, ...);
 static int32 item_add(int32 src_idx, int32 dst_idx);
 
 #if CC_CLANG
