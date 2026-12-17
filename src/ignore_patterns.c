@@ -180,8 +180,7 @@ work_match_pattern(char *pattern, char *str, int32 str_len, bool restrict_slash)
     return false;
 }
 
-static bool ignore_pattern_match_single(IgnorePattern *pattern,
-                                        char *path, int32 path_len, bool is_dir);
+static bool ignore_pattern_match_single(IgnorePattern *, char *, int32, bool );
 
 static IgnorePattern *
 ignore_patterns_match(char *path, int32 path_len,
