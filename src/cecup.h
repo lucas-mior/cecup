@@ -724,18 +724,18 @@ static enum TransferBackend work_transfer_backend_current(void);
 static void *work_transfer(void *);
 static char *work_rsync_itemize_skip(char *, int32);
 static bool work_rsync_run(char *, int32 , bool , MessageBatch **);
-static void *work_rsync(void *user_data);
+static void *work_rsync(void *);
 
-static void stop_working(bool state);
+static void stop_working(bool);
 static bool work_should_stop(void);
-static void work_thread_done_set(bool state);
+static void work_thread_done_set(bool);
 static bool work_thread_is_done(void);
 static bool work_thread_is_active(void);
 static void work_thread_join_once(void);
-static void work_thread_start(void *(*function)(void *), void *data);
-static void child_pid_set(pid_t pid);
+static void work_thread_start(void *(*)(void *), void *);
+static void child_pid_set(pid_t);
 static pid_t child_pid_get(void);
-static void child_pid_signal(int32 signal_number);
+static void child_pid_signal(int32);
 
 static gboolean update_ui_handler(void *data);
 
