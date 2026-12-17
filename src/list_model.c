@@ -60,9 +60,9 @@ struct _CecupListModel {
     guint idle_id;
 };
 
-static GType cecup_list_model_get_item_type(GListModel *list);
-static guint cecup_list_model_get_n_items(GListModel *list);
-static gpointer cecup_list_model_get_item(GListModel *list, guint position);
+static GType cecup_list_model_get_item_type(GListModel *);
+static guint cecup_list_model_get_n_items(GListModel *);
+static gpointer cecup_list_model_get_item(GListModel *, guint);
 static void cecup_list_model_list_model_init(GListModelInterface *iface);
 
 G_DEFINE_TYPE_WITH_CODE(CecupListModel, cecup_list_model, G_TYPE_OBJECT,
