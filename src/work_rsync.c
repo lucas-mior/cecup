@@ -290,7 +290,7 @@ work_rsync_itemize_skip(char *buf_output, int32 line_len) {
         }
     }
 
-    if (buf_output[strlen32(RSYNC_ITEMIZE_PLACEHOLDERS)] != ' ') {
+    if (buf_output[STRLIT_LEN(RSYNC_ITEMIZE_PLACEHOLDERS)] != ' ') {
         return NULL;
     }
 
