@@ -245,7 +245,7 @@ work_rsync_wait_child(Command *command) {
 
 static char *
 work_rsync_itemize_skip(char *buf_output, int32 line_len) {
-    if (line_len <= strlen32(RSYNC_ITEMIZE_PLACEHOLDERS)) {
+    if (line_len <= STRLIT_LEN(RSYNC_ITEMIZE_PLACEHOLDERS)) {
         return NULL;
     }
     switch (buf_output[0]) {
@@ -270,7 +270,7 @@ work_rsync_itemize_skip(char *buf_output, int32 line_len) {
         return NULL;
     }
 
-    for (int32 i = 2; i < strlen32(RSYNC_ITEMIZE_PLACEHOLDERS); i += 1) {
+    for (int32 i = 2; i < STRLIT_LEN(RSYNC_ITEMIZE_PLACEHOLDERS); i += 1) {
         switch (buf_output[i]) {
         case RSYNC_CHAR_ATTR_NO_CHANGE:
         case RSYNC_CHAR_ATTR_ALL_SPACE_MEANS_ALL_UNCHANGED:
