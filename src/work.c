@@ -924,11 +924,11 @@ main(void) {
 
     traversal_allocate(&cecup.traversal[L], L);
     cecup.traversal[L].base_path = src_dir;
-    cecup.traversal[L].base_path_len = strlen32(src_dir);
+    cecup.traversal[L].base_path_len = cecup.base_len[L];
 
     traversal_allocate(&cecup.traversal[R], R);
     cecup.traversal[R].base_path = dst_dir;
-    cecup.traversal[R].base_path_len = strlen32(dst_dir);
+    cecup.traversal[R].base_path_len = cecup.base_len[R];
 
     work_traverse_fs(&cecup.traversal[L]);
     work_traverse_fs(&cecup.traversal[R]);
