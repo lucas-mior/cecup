@@ -679,8 +679,8 @@ main(void) {
 
     for (int32 i = 1; i < (INITIAL_CAPACITY + 5); i += 1) {
         char *name = xarena_push(test_traversal.arena, 16);
-        fmt_sprintf(name, 16, "file_%d", i);
-        traversal_push(&test_traversal, &dummy_stat, name, strlen32(name), NULL, 0, NULL, 0);
+        int32 name_len = fmt_sprintf(name, 16, "file_%d", i);
+        traversal_push(&test_traversal, &dummy_stat, name, name_len, NULL, 0, NULL, 0);
     }
     ASSERT_GT(test_traversal.capacity, INITIAL_CAPACITY);
     ASSERT_EQ(test_traversal.nfiles, INITIAL_CAPACITY + 5);
