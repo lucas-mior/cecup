@@ -362,17 +362,18 @@ main(void) {
     char *file_rel = "test_file.txt";
     char src_file_full[MAX_PATH_LENGTH];
     int32 n = 1;
+    int32 src_dir_len;
 
     if (!gtk_init_check()) {
         exit(EXIT_SUCCESS);
     }
 
     test_make_temp_dir(temp_dir, SIZEOF(temp_dir), "on_path");
-    SNPRINTF(src_dir, "%s/src", temp_dir);
+    src_dir_len = SNPRINTF(src_dir, "%s/src", temp_dir);
 
     // 1. Setup Global State and Filesystem
-    cecup.base[L] = xmemdup(src_dir, strlen32(src_dir) + 1);
-    cecup.base_len[L] = strlen32(src_dir);
+    cecup.base[L] = xmemdup(src_dir, src_dir_len + 1);
+    cecup.base_len[L] = src_dir_len;
 
     mkdir(src_dir, 0755);
     SNPRINTF(src_file_full, "%.*s/%s", cecup.base_len[L], src_dir, file_rel);
