@@ -360,6 +360,7 @@ main(void) {
     char temp_dir[MAX_PATH_LENGTH];
     char src_dir[MAX_PATH_LENGTH];
     char *file_rel = "test_file.txt";
+    int32 file_rel_len = strlen32(file_rel);
     char src_file_full[MAX_PATH_LENGTH];
     int32 n = 1;
     int32 src_dir_len;
@@ -388,8 +389,8 @@ main(void) {
         t->nfiles = n;
         t->paths = malloc2(n*SIZEOF(char *));
         t->paths_lens = malloc2(n*SIZEOF(int16));
-        t->paths[0] = xmemdup(file_rel, strlen32(file_rel) + 1);
-        t->paths_lens[0] = (int16)strlen32(file_rel);
+        t->paths[0] = xmemdup(file_rel, file_rel_len + 1);
+        t->paths_lens[0] = (int16)file_rel_len;
 
         t->stats = malloc2(n*SIZEOF(struct stat));
         t->patterns = malloc2(n*SIZEOF(char *));
