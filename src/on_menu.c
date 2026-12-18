@@ -364,7 +364,7 @@ on_menu_copy_path(GtkWidget *widget, void *data) {
 
     for (int32 i = 0; i < tasks->count; i += 1) {
         Task *task = tasks->items[i];
-        int32 path_len;
+        int32 path_len = 0;
         char path_full[PATH_MAX];
         char *path;
 
@@ -380,10 +380,9 @@ on_menu_copy_path(GtkWidget *widget, void *data) {
                 LOG_ERROR(_("Error resolving full path of %.*s:%s. "
                             "Copying relative path instead.\n"),
                           path_relative_len, path_relative, strerror(errno));
-                SNPRINTF(path_full, "%.*s", path_relative_len, path_relative);
+                path_len = SNPRINTF(path_full, "%.*s", path_relative_len, path_relative);
             }
             path = path_full;
-            path_len = strlen32(path_full);
         } else {
             path = task->path;
             path_len = task->path_len;
