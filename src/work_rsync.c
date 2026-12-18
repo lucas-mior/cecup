@@ -294,7 +294,7 @@ work_rsync_itemize_skip(char *buf_output, int32 line_len) {
         return NULL;
     }
 
-    return buf_output + strlen32(RSYNC_ITEMIZE_PLACEHOLDERS) + 1;
+    return buf_output + STRLIT_LEN(RSYNC_ITEMIZE_PLACEHOLDERS) + 1;
 }
 
 static bool
