@@ -135,9 +135,14 @@ LDFLAGS="$LDFLAGS -lm"
 
 generate_welcome_h() {
     if [ -f "README.md" ]; then
-        trace_on
-        sh build_welcome.sh README.md src/.welcome.h
-        trace_off
+        common_cdepends_check src/.welcome.h bin/welcome.h.cdepends \
+            --dep README.md --dep build_welcome.sh --key welcome
+        if [ "$COMMON_CDEPENDS_VERDICT" = stale ]; then
+            trace_on
+            sh build_welcome.sh README.md src/.welcome.h
+            trace_off
+            common_cdepends_record src/.welcome.h bin/welcome.h.cdepends
+        fi
     fi
 }
 
@@ -255,7 +260,17 @@ build|debug|debug-fast|run|callgrind|perf|profile|cross|valgrind)
             for lang in $LANGS; do
                 if [ -f "po/$lang.po" ]; then
                     mkdir -p "po/$lang/LC_MESSAGES"
-                    msgfmt "po/$lang.po" -o "po/$lang/LC_MESSAGES/$program.mo"
+                    common_cdepends_check \
+                        "po/$lang/LC_MESSAGES/$program.mo" \
+                        "bin/po-$lang.mo.cdepends" \
+                        --dep "po/$lang.po" --key msgfmt
+                    if [ "$COMMON_CDEPENDS_VERDICT" = stale ]; then
+                        msgfmt "po/$lang.po" \
+                            -o "po/$lang/LC_MESSAGES/$program.mo"
+                        common_cdepends_record \
+                            "po/$lang/LC_MESSAGES/$program.mo" \
+                            "bin/po-$lang.mo.cdepends"
+                    fi
                 fi
             done
         else
