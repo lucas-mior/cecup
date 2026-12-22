@@ -72,8 +72,7 @@ ignore_patterns_load(void) {
             continue;
         }
 
-        if (memchr64(line, '[', line_len)
-             && memchr64(line, ']', line_len)) {
+        if (memchr64(line, '[', line_len) && memchr64(line, ']', line_len)) {
             LOG_ERROR(_("Warning: advanced exclusion pattern '%.*s' detected.\n"),
                       line_len, line);
             LOG_ERROR(_("cecup currently only supports basic patterns"
