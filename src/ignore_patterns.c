@@ -66,7 +66,7 @@ ignore_patterns_load(void) {
             fatal(EXIT_FAILURE);
         }
 
-        if ((line_len == 0) || (line[0] == '#')) {
+        if ((line_len <= 0) || (line[0] == '#')) {
             line += skip_len;
             left -= skip_len;
             continue;
