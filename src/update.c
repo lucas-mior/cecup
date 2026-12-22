@@ -377,7 +377,7 @@ update_row_transfer(char *path_transfered, int32 path_transfered_len) {
     char *symlink_target = NULL;
     int32 symlink_target_len = 0;
 
-    if ((path_transfered == NULL) || (path_transfered_len == 0)) {
+    if ((path_transfered == NULL) || (path_transfered_len <= 0)) {
         error("Error: invalid arguments.\n");
         if (DEBUGGING) {
             fatal(EXIT_FAILURE);
