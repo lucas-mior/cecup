@@ -63,7 +63,7 @@ work_traverse_unknown_record(
         path_len -= 1;
     }
 
-    if (path_len == 0) {
+    if (path_len <= 0) {
         traversal_root_unknown_record(traversal);
         return;
     }
