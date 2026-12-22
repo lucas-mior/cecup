@@ -642,7 +642,7 @@ work_remove(MessageBatch **batch, char *path, int32 path_len, int32 side) {
                 rel_path_len -= 1;
             }
 
-            if (rel_path_len == 0) {
+            if (rel_path_len <= 0) {
                 path_tmp = ".";
                 rel_path_len = 1;
             }
