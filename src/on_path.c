@@ -31,8 +31,7 @@ on_path_selection_idle(void *data) {
     SelectionData *selection_data = data;
 
     gtk_editable_select_region(selection_data->editable,
-                               selection_data->start_pos,
-                               selection_data->end_pos);
+                               selection_data->start_pos, selection_data->end_pos);
 
     return G_SOURCE_REMOVE;
 }
