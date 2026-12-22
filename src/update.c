@@ -320,7 +320,7 @@ update_row_remove(char *path_removed, int32 path_removed_len, int32 side) {
     int32 idx;
     int32 row_id;
 
-    if (path_removed == NULL || path_removed_len == 0) {
+    if (path_removed == NULL || path_removed_len <= 0) {
         error("Error: invalid arguments.\n");
         fatal(EXIT_FAILURE);
     }
