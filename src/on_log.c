@@ -36,8 +36,8 @@ on_log_copy(GSimpleAction *action, GVariant *parameter, void *data) {
         if (parameter == NULL) {
             error("Error: GVariant *parameter is NULL.\n");
             return;
-
         }
+
         line_num = g_variant_get_int32(parameter);
         gtk_text_buffer_get_iter_at_line(cecup.log_buffer, &text_start, line_num);
         text_end = text_start;

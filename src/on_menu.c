@@ -141,8 +141,8 @@ on_menu_ignore_action(GSimpleAction *action, GVariant *parameter, void *data) {
 
     if (work_thread_is_active()) {
         return;
-
     }
+
     if (parameter == NULL) {
         error("Error: GVariant *parameter is NULL.\n");
         fatal(EXIT_FAILURE);

@@ -92,6 +92,7 @@ item_path_len_get(int32 row_id) {
     if (src_idx >= 0) {
         return cecup.traversal[L].paths_lens[src_idx];
     }
+
     if (dst_idx >= 0) {
         return cecup.traversal[R].paths_lens[dst_idx];
     } else {

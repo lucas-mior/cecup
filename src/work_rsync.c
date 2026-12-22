@@ -248,6 +248,7 @@ work_rsync_itemize_skip(char *buf_output, int32 line_len) {
     if (line_len <= STRLIT_LEN(RSYNC_ITEMIZE_PLACEHOLDERS)) {
         return NULL;
     }
+
     switch (buf_output[0]) {
     case RSYNC_CHAR0_ACTION_SEND:
     case RSYNC_CHAR0_ACTION_RECEIVE:
@@ -929,8 +930,8 @@ work_manual_remove_destination(ManualTransferState *state,
     if (lstat(dst_path, &dst_stat) < 0) {
         if (errno == ENOENT) {
             return true;
-
         }
+
         LOG_ERROR(_("Error checking destination %s: %s.\n"), dst_path, strerror(errno));
         state->had_errors = true;
         return false;
@@ -949,8 +950,8 @@ work_manual_remove_type_conflict(ManualTransferState *state,
     if (lstat(dst_path, &dst_stat) < 0) {
         if (errno == ENOENT) {
             return true;
-
         }
+
         LOG_ERROR(_("Error checking destination %s: %s.\n"), dst_path, strerror(errno));
         state->had_errors = true;
         return false;
@@ -1170,6 +1171,7 @@ work_manual_copy_symlink(ManualTransferState *state, char *src_path,
         state->had_errors = true;
         return false;
     }
+
     target[target_len] = '\0';
 
     if (!work_manual_make_parent_dirs(dst_path)) {
