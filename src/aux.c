@@ -430,7 +430,7 @@ log_internal(char *file, int line, char *func, enum MsgType type, char *format, 
     memcpy64(message->text, fileline, m);
     n = fmt_vsnprintf_planned(&plan, message->text + m, estimate + 1, args2);
     va_end(args2);
-    if ((n < 0) || (n > estimate)) {
+    if (!BETWEEN(n, 0, estimate)) {
         error_impl(file, line, func,
                    "Error formatting \"%s\" (n = %d)\n", format, n);
         fatal(EXIT_FAILURE);
