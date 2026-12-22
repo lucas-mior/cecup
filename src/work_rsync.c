@@ -929,6 +929,7 @@ work_manual_remove_destination(ManualTransferState *state,
     if (lstat(dst_path, &dst_stat) < 0) {
         if (errno == ENOENT) {
             return true;
+
         }
         LOG_ERROR(_("Error checking destination %s: %s.\n"), dst_path, strerror(errno));
         state->had_errors = true;
@@ -948,10 +949,12 @@ work_manual_remove_type_conflict(ManualTransferState *state,
     if (lstat(dst_path, &dst_stat) < 0) {
         if (errno == ENOENT) {
             return true;
+
         }
         LOG_ERROR(_("Error checking destination %s: %s.\n"), dst_path, strerror(errno));
         state->had_errors = true;
         return false;
+
     }
 
     if ((dst_stat.st_mode & S_IFMT) == (src_stat->st_mode & S_IFMT)) {

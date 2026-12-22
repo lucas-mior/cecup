@@ -81,6 +81,7 @@ execute_menu_item_from_key_press(GtkWidget *tree, CecupMenuItem *menu_item) {
     if (pos >= (uint32)cecup.rows_visible_len) {
         error("Error: list position returned by gtk is out of range for cecup.rows array.\n");
         return;
+
     }
     row_id = cecup.rows_visible[pos];
     filepath = item_path_side(row_id, side);
@@ -245,7 +246,6 @@ on_reset_clicked(GtkWidget *button, void *data) {
 
 static void
 on_preview_clicked(GtkWidget *button, void *data) {
-
     (void)data;
     (void)button;
 
@@ -661,6 +661,7 @@ on_invert_clicked(GtkWidget *button, void *data) {
     if ((entry_len = strlen32(entry_text)) >= (MAX_PATH_LENGTH / 2)) {
         LOG_ERROR(_("Error: source directory path is too long.\n"));
         return;
+
     }
     memcpy64(path_src, entry_text, entry_len + 1);
 
@@ -668,6 +669,7 @@ on_invert_clicked(GtkWidget *button, void *data) {
     if ((entry_len = strlen32(entry_text)) >= (MAX_PATH_LENGTH / 2)) {
         LOG_ERROR(_("Error: destination directory path is too long.\n"));
         return;
+
     }
     memcpy64(path_dst, entry_text, entry_len + 1);
 

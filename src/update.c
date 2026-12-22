@@ -277,7 +277,6 @@ update_rows(MessageBatch *batch) {
     bool changed = false;
 
     for (int32 i = 0; i < batch->count; i += 1) {
-
 #if CC_CLANG
         #pragma clang diagnostic push
         #pragma clang diagnostic ignored "-Wswitch-enum"
@@ -708,6 +707,7 @@ update_list_from_rows(enum UpdateRowsType change) {
     if ((cache_rows_capacity == 0) && (change != UPDATE_ROWS_COMPLETE)) {
         ASSERT_EQ((int32)change, (int32)UPDATE_ROWS_COMPLETE);
         return;
+
     }
     cache_rows = realloc2(cache_rows, cache_rows_capacity, cecup.rows_len, SIZEOF(*cache_rows));
     for (int32 i = cache_rows_capacity; i < cecup.rows_len; i += 1) {

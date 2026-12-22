@@ -159,6 +159,7 @@ work_match_pattern(char *pattern, char *str, int32 str_len, bool restrict_slash)
             if (star_p) {
                 if (restrict_slash && (*star_s == '/')) {
                     return false;
+
                 }
                 p = star_p + 1;
                 star_s += 1;

@@ -238,7 +238,6 @@ traversal_inode_map_clear(Traversal *traversal) {
 
 static void
 traversal_clean(Traversal *traversal) {
-
     traversal_inode_map_clear(traversal);
     arena_reset(traversal->arena);
     hash_zero_fs_map(traversal->map);
