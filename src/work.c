@@ -284,7 +284,7 @@ work_traverse_fs(Traversal *traversal) {
                 path_len -= 1;
             }
 
-            if (path_len == 0) {
+            if (path_len <= 0) {
                 path_tmp = ".";
                 path_len = 1;
             }
