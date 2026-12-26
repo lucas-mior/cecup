@@ -678,40 +678,40 @@ main(void) {
     cecup.delete_after = false;
 
     item_get_actions_reasons(0, &action_src, &action_dst, &rsn);
-    ASSERT(action_src == ACTION_EQUAL);
-    ASSERT(action_dst == ACTION_EQUAL);
+    ASSERT_EQ_ENUM(action_src, ACTION_EQUAL);
+    ASSERT_EQ_ENUM(action_dst, ACTION_EQUAL);
     ASSERT(rsn & REASON_EQUAL);
 
     item_get_actions_reasons(1, &action_src, &action_dst, &rsn);
-    ASSERT(action_src == ACTION_NEW);
-    ASSERT(action_dst == ACTION_NEW);
+    ASSERT_EQ_ENUM(action_src, ACTION_NEW);
+    ASSERT_EQ_ENUM(action_dst, ACTION_NEW);
     ASSERT(rsn & REASON_NEW);
 
     item_get_actions_reasons(2, &action_src, &action_dst, &rsn);
-    ASSERT(action_src == ACTION_IGNORE);
-    ASSERT(action_dst == ACTION_IGNORE);
+    ASSERT_EQ_ENUM(action_src, ACTION_IGNORE);
+    ASSERT_EQ_ENUM(action_dst, ACTION_IGNORE);
     ASSERT(rsn & REASON_MISSING);
 
     /* Modify Row 0 to create an UPDATE condition */
     cecup.traversal[R].stats[0].st_size = 150;
     item_get_actions_reasons(0, &action_src, &action_dst, &rsn);
-    ASSERT(action_src == ACTION_UPDATE);
-    ASSERT(action_dst == ACTION_UPDATE);
+    ASSERT_EQ_ENUM(action_src, ACTION_UPDATE);
+    ASSERT_EQ_ENUM(action_dst, ACTION_UPDATE);
     ASSERT(rsn & REASON_SIZE);
 
     cecup.traversal[R].stats[0].st_size = 100;
     cecup.traversal[R].stats[0].st_mode = S_IFDIR | 0644;
     item_get_actions_reasons(0, &action_src, &action_dst, &rsn);
-    ASSERT(action_src == ACTION_UPDATE);
-    ASSERT(action_dst == ACTION_UPDATE);
+    ASSERT_EQ_ENUM(action_src, ACTION_UPDATE);
+    ASSERT_EQ_ENUM(action_dst, ACTION_UPDATE);
     ASSERT_EQ(rsn & REASON_EQUAL, 0);
     ASSERT(rsn & REASON_TYPE);
 
     cecup.traversal[L].stats[0].st_mode = S_IFDIR | 0644;
     cecup.traversal[R].stats[0].st_mode = S_IFREG | 0644;
     item_get_actions_reasons(0, &action_src, &action_dst, &rsn);
-    ASSERT(action_src == ACTION_UPDATE);
-    ASSERT(action_dst == ACTION_UPDATE);
+    ASSERT_EQ_ENUM(action_src, ACTION_UPDATE);
+    ASSERT_EQ_ENUM(action_dst, ACTION_UPDATE);
     ASSERT_EQ(rsn & REASON_EQUAL, 0);
     ASSERT(rsn & REASON_TYPE);
 

@@ -189,7 +189,7 @@ main(void) {
         char *path_to_find = cecup.traversal[L].paths[0];
         tasks = get_target_tasks(L, path_to_find, ACTION_HARDLINK);
         ASSERT_EQ(tasks->count, 1);
-        ASSERT(tasks->items[0]->action == ACTION_HARDLINK);
+        ASSERT_EQ_ENUM(tasks->items[0]->action, ACTION_HARDLINK);
         ASSERT_EQ((int32)tasks->items[0]->file_id.device, L);
         ASSERT_EQ((int32)tasks->items[0]->file_id.inode, 100);
         task_list_free(tasks);
