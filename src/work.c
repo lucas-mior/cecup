@@ -39,12 +39,8 @@ work_finalize(ThreadData *thread_data, bool preview_clean) {
 }
 
 static void
-work_traverse_unknown_record(
-    Traversal *traversal,
-    FsWalkEntry *entry,
-    enum TraversalState state,
-    bool known_dir
-) {
+work_traverse_unknown_record(Traversal *traversal, FsWalkEntry *entry,
+                             enum TraversalState state, bool known_dir) {
     char *path_tmp;
     int32 path_len;
     char path[MAX_PATH_LENGTH];
