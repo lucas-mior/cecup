@@ -772,7 +772,7 @@ main(void) {
 
         hard_links_sort(&hard_links);
         for (int32 i = 0; i < hard_links.count; i += 1) {
-            ASSERT(strequal(hard_links.names[i], expected_names[i]));
+            ASSERT_EQ(hard_links.names[i], expected_names[i]);
             ASSERT_EQ(hard_links.names_lens[i], expected_names_lens[i]);
         }
     }
